@@ -32,7 +32,7 @@ Determines the operation to perform on the audio.
 
 Specify the language spoken in the audio by its ISO 639-1 code. Providing the correct language code can improve accuracy and speed. If left blank or set to None, Whisper will attempt to auto-detect the language (default behavior).
 
-Supported Language Codes (and English names):
+**Supported Language Codes (and English names):**
 
 * af (Afrikaans)
 * am (Amharic)
@@ -135,42 +135,46 @@ Supported Language Codes (and English names):
 * yue (Cantonese)
 * zh (Chinese)
 
-Preferred Output Format
+# Preferred Output Format
 Determines the structure or format of the transcription result. If "Return simplified output structure" is checked, the response will only contain the formatted_output field with the chosen format. Otherwise, it includes full transcription_details along with the formatted_output string (for TXT, SRT, VTT, TSV).
 
-JSON (Full details): (Default if not simplified) Provides the complete, raw JSON output from Whisper under transcription_details. If simplified, formatted_output will contain just the transcribed text.
-Text (Plain text): formatted_output contains the transcribed text as a single string.
-SRT (Subtitles):
-If simplified: formatted_output is a JSON object like:
+**JSON (Full details):** (Default if not simplified) Provides the complete, raw JSON output from Whisper under transcription_details. If simplified, formatted_output will contain just the transcribed text.
+
+**Text (Plain text): **formatted_output contains the transcribed text as a single string.
+
+**SRT (Subtitles):**
+_If simplified:_ formatted_output is a JSON object like:
 {"1": ["HH:MM:SS,mmm --> HH:MM:SS,mmm", "Segment text"], ...}
-If not simplified: formatted_output is a string in standard SRT format.
-VTT (Web Video Text Tracks):
-If simplified: formatted_output is a JSON object like:
+_If not simplified:_ formatted_output is a string in standard SRT format.
+**VTT (Web Video Text Tracks):**
+_If simplified:_ formatted_output is a JSON object like:
 {"1": ["HH:MM:SS.mmm --> HH:MM:SS.mmm", "Segment text"], ...}
-If not simplified: formatted_output is a string in standard VTT format, starting with "WEBVTT".
-TSV (Tab Separated Values): formatted_output contains a TSV string (start_ms, end_ms, text).
+_If not simplified:_ formatted_output is a string in standard VTT format, starting with "WEBVTT".
+**TSV (Tab Separated Values):** formatted_output contains a TSV string (start_ms, end_ms, text).
 Return simplified output structure (Checkbox)
-If checked, the API response will be simplified:
+
+**If checked, the API response will be simplified:**
 
 For Text (Plain Text), TSV, or JSON (Full details) preferences: The API will return {"formatted_output": "your_transcribed_text_or_tsv_string"}.
 For SRT (Subtitles) or VTT (Web Video Text Tracks) preferences: The API will return a structured JSON object under formatted_output.
-If unchecked (Default): The API returns a richer JSON object.
-Initial Prompt
+**If unchecked (Default):** The API returns a richer JSON object.
+
+# Initial Prompt
 Provide a text prompt to guide the model's transcription style, vocabulary, or to correct common misrecognitions.
 
-Purpose: Can help improve accuracy for specific jargon, names, acronyms, or enforce a certain output style.
-Example: "The patient reported symptoms of dyspnea. Dr. Evelyn Reed was the attending physician."
-Temperature
+**Purpose:** Can help improve accuracy for specific jargon, names, acronyms, or enforce a certain output style.
+**Example:** "The patient reported symptoms of dyspnea. Dr. Evelyn Reed was the attending physician."
+# Temperature
 Controls the randomness of the output. Range: 0.0 to 1.0.
 
 0.0: (Default) Most likely (deterministic) output using greedy decoding.
 >0.0: Introduces randomness. Higher values can make output more diverse but potentially less accurate.
-Best Of
+# Best Of
 Number of candidate sequences to generate when sampling with temperature (if temperature > 0). The model picks the best one. If temperature is 0, this influences beam search.
 
 Default: 5.
 Effect: Higher values can improve results but increase computation time.
-Enable Word Timestamps (Checkbox)
+## Enable Word Timestamps (Checkbox)
 If checked, the model will attempt to provide start and end timestamps for individual words. This will be reflected in the transcription_details.segments[n].words part of the full JSON response (i.e., when "simplified output" is not checked).
 
 Default: Unchecked (False).
@@ -178,6 +182,6 @@ Consideration: Increases processing time and memory. Word timestamp accuracy can
 Verbose (server console)
 Controls Whisper's logging output in the server's console (not in the API response).
 
-Whisper Default: (Default) Usually shows progress bars.
-False (Suppress): Reduces console output.
-True (Force): May show more detailed logs.
+**Whisper Default:** (Default) Usually shows progress bars.
+**False (Suppress): **Reduces console output.
+**True (Force):** May show more detailed logs.
