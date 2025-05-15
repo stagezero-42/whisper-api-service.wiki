@@ -5,6 +5,6 @@ This repository provides a Flask-based API service for OpenAI's Whisper model, a
 
 This service wraps the OpenAI Whisper functionality into a web API. You can send audio files to the API and receive transcriptions or translations in various formats. The setup involves installing dependencies, configuring the environment, and running the Flask application. The API is designed for both local development and production deployment.
 
-# Screenshot of API test page http://'<your server ip>':5050/
+# Screenshot of API test page http:///<your server ip>/:5050/
 ![image](https://github.com/user-attachments/assets/a097b26e-3ed1-4d35-9cff-c2f575cb478e)
 
