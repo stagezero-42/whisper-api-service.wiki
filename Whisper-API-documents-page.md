@@ -3,9 +3,9 @@ This page provides detailed explanations for each field available on the Whisper
 # Audio File
 The audio file you want to transcribe or translate.
 
-### Accepted Formats: Common audio formats like WAV, MP3, M4A, OGG, FLAC, AAC, Opus. The underlying Whisper library uses FFmpeg to process audio, so most FFmpeg-supported formats should work.
+**Accepted Formats:** Common audio formats like** WAV, MP3, M4A, OGG, FLAC, AAC, Opus**. The underlying Whisper library uses FFmpeg to process audio, so most FFmpeg-supported formats should work.
 
-### Max File Size: Currently configured to 300 MB. Larger files may be rejected.
+**Max File Size: **Currently configured to 300 MB. Larger files may be rejected.
 
 # Model Name
 Specifies the Whisper model to use for transcription. Different models offer trade-offs between speed, accuracy, and resource usage.
@@ -34,7 +34,6 @@ Specify the language spoken in the audio by its ISO 639-1 code. Providing the co
 
 Supported Language Codes (and English names):
 
-<ul style="column-count: 3; column-gap: 20px;">
 * af (Afrikaans)
 * am (Amharic)
 * ar (Arabic)
@@ -135,7 +134,6 @@ Supported Language Codes (and English names):
 * yo (Yoruba)
 * yue (Cantonese)
 * zh (Chinese)
-</ul>
 
 Preferred Output Format
 Determines the structure or format of the transcription result. If "Return simplified output structure" is checked, the response will only contain the formatted_output field with the chosen format. Otherwise, it includes full transcription_details along with the formatted_output string (for TXT, SRT, VTT, TSV).
